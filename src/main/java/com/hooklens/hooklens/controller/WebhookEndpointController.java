@@ -1,6 +1,7 @@
 
 package com.hooklens.hooklens.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.hooklens.hooklens.dto.request.CreateEndpointRequest;
 import com.hooklens.hooklens.dto.response.EndpointCreatedResponse;
 import com.hooklens.hooklens.dto.response.EndpointListResponse;
@@ -19,6 +20,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/endpoints")
+@SecurityRequirement(name = "Bearer Authentication")
 public class WebhookEndpointController {
 
     private final WebhookEndpointService endpointService;

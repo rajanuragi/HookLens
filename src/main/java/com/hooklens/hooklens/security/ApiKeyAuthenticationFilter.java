@@ -45,8 +45,18 @@ public class ApiKeyAuthenticationFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !request.getServletPath()
-                .startsWith("/api/v1/developer/");
+
+        String requestPath = request.getRequestURI();
+        String contextPath = request.getContextPath();
+
+        if (contextPath != null && !contextPath.isEmpty()
+                && requestPath.startsWith(contextPath)) {
+            requestPath = requestPath.substring(contextPath.length());
+        }
+
+
+        return !(requestPath.equals("/api/v1/developer")
+                || requestPath.startsWith("/api/v1/developer/"));
     }
 
     @Override

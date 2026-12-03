@@ -2,7 +2,8 @@
 package com.hooklens.hooklens.controller;
 
 import com.hooklens.hooklens.service.WebhookIngestionService;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.http.HttpStatus;
@@ -25,13 +26,21 @@ public class WebhookIngestionController {
     ) {
         this.ingestionService = ingestionService;
     }
-
     @PostMapping("/e/{token}")
+    @Operation(
+            summary = "Receive a webhook",
+            description = "Receives and stores an incoming webhook event. " +
+                    "The endpoint token is used to authenticate the request. " +
+                    "Maximum request body size is 1 MB."
+    )
     public ResponseEntity<Map<String, Object>> receiveWebhook(
+            @Parameter(
+                    description = "Webhook endpoint token generated when creating an endpoint",
+                    example = "your-webhook-token"
+            )
             @PathVariable String token,
             HttpServletRequest request
     ) {
-
         try {
 
             // 1. Check Content-Length before reading the body

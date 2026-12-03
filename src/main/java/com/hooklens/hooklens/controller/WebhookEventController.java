@@ -1,6 +1,7 @@
 
 package com.hooklens.hooklens.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.hooklens.hooklens.dto.response.WebhookEventStatsResponse;
 import java.time.LocalDateTime;
 import com.hooklens.hooklens.dto.WebhookEventResponse;
@@ -13,6 +14,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/developer")
+@SecurityRequirement(name = "API Key Authentication")
 public class WebhookEventController {
 
     private final WebhookEventService eventService;

@@ -1,6 +1,7 @@
 
 package com.hooklens.hooklens.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import java.util.Map;
@@ -55,9 +56,8 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-
     @GetMapping("/me")
-
+    @SecurityRequirement(name = "Bearer Authentication")
     public ResponseEntity<Map<String, String>> getCurrentUser(
             @AuthenticationPrincipal Jwt jwt) {
 

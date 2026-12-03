@@ -1,6 +1,7 @@
 
         package com.hooklens.hooklens.controller;
 
+        import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.hooklens.hooklens.dto.request.CreateApiKeyRequest;
 import com.hooklens.hooklens.dto.response.ApiKeyCreatedResponse;
 import com.hooklens.hooklens.dto.response.ApiKeyListResponse;
@@ -17,9 +18,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
-@RestController
-@RequestMapping("/api/v1/api-keys")
-public class ApiKeyController {
+        @RestController
+        @RequestMapping("/api/v1/api-keys")
+        @SecurityRequirement(name = "Bearer Authentication")
+        public class ApiKeyController {
 
     private final ApiKeyService apiKeyService;
 
